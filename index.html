@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Microsoft Encarta Kids 2009</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/games.css" />
+</head>
+<body>
+  <div class="app-desktop" id="appDesktop">
+    <div class="encarta-window" id="encartaWindow" role="application" aria-label="Microsoft Encarta Kids 2009">
+
+      <!-- Windows Vista Aero Title Bar -->
+      <div class="vista-titlebar">
+        <div class="titlebar-left">
+          <div class="titlebar-icon">
+            <svg viewBox="0 0 24 24" width="17" height="17">
+              <path d="M4 19 C2 12, 8 4, 15 3 C16 10, 12 16, 4 19 Z" fill="#63d114" stroke="#fff" stroke-width="1"/>
+              <path d="M5 19 C10 12, 16 9, 22 10 C20 15, 13 19, 5 19 Z" fill="#b4f53b" stroke="#fff" stroke-width="1"/>
+            </svg>
+          </div>
+          <span>Microsoft Encarta Kids 2009</span>
+        </div>
+        <div class="titlebar-controls">
+          <button class="win-btn" id="btnMinimize" title="Minimize">_</button>
+          <button class="win-btn" id="btnMaximize" title="Maximize / Restore">□</button>
+          <button class="win-btn" id="btnCloseWin" title="Exit to Home / About">×</button>
+        </div>
+      </div>
+
+      <!-- Inner Application Shell -->
+      <div class="window-inner">
+        <!-- Iconic Glossy Lime-Green Encarta Kids Header -->
+        <header class="encarta-header">
+          <div class="header-grid">
+            <div class="header-left-group">
+              <!-- Toolbar Navigation Orbs + Menu/Search Stacked -->
+              <div class="nav-buttons" style="align-self:flex-end; padding-bottom:1px;">
+                <!-- Home Button -->
+                <button class="orb-btn" id="btnHome" title="Home (Alt+H)" aria-label="Home">
+                  <svg viewBox="0 0 36 36" width="28" height="28">
+                    <path d="M6 17 L18 7 L30 17 V29 H22 V21 H14 V29 H6 Z" fill="#ffd94a" stroke="#5b3400" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M4 18 L18 5.5 L32 18" fill="none" stroke="#ff7a00" stroke-width="3.2" stroke-linecap="round"/>
+                    <rect x="14.5" y="21" width="7" height="8" rx="1" fill="#8b4513"/>
+                  </svg>
+                </button>
+                <!-- Back Button (Signature Orange Orb) -->
+                <button class="orb-btn orb-orange" id="btnBack" title="Back" aria-label="Back" disabled>
+                  <svg viewBox="0 0 36 36" width="26" height="26">
+                    <path d="M27 18 H10 M16 10 L8 18 L16 26" fill="none" stroke="#181208" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+                <!-- Forward Button -->
+                <button class="orb-btn orb-sm" id="btnForward" title="Forward" aria-label="Forward" disabled>
+                  <svg viewBox="0 0 36 36" width="21" height="21">
+                    <path d="M9 18 H26 M20 10 L28 18 L20 26" fill="none" stroke="#194d04" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+                <!-- Copy / Study Notes -->
+                <button class="orb-btn orb-sm" id="btnCopy" title="Copy page text / Notes" aria-label="Copy">
+                  <svg viewBox="0 0 32 32" width="19" height="19">
+                    <rect x="10" y="5" width="14" height="18" rx="2" fill="#e9ffcb" stroke="#1f5906" stroke-width="1.8"/>
+                    <rect x="6" y="10" width="14" height="17" rx="2" fill="#ffffff" stroke="#1f5906" stroke-width="1.8"/>
+                    <line x1="9" y1="15" x2="17" y2="15" stroke="#53a812" stroke-width="1.8"/>
+                    <line x1="9" y1="19" x2="17" y2="19" stroke="#53a812" stroke-width="1.8"/>
+                    <line x1="9" y1="23" x2="14" y2="23" stroke="#53a812" stroke-width="1.8"/>
+                  </svg>
+                </button>
+                <!-- Print -->
+                <button class="orb-btn orb-sm" id="btnPrint" title="Print Current Page" aria-label="Print">
+                  <svg viewBox="0 0 32 32" width="20" height="20">
+                    <rect x="9" y="5" width="14" height="8" rx="1" fill="#ffffff" stroke="#1f5906" stroke-width="1.8"/>
+                    <rect x="5" y="12" width="22" height="10" rx="2" fill="#e8ffca" stroke="#1f5906" stroke-width="1.8"/>
+                    <rect x="9" y="19" width="14" height="8" rx="1" fill="#ffffff" stroke="#1f5906" stroke-width="1.8"/>
+                    <circle cx="22" cy="15.5" r="1.3" fill="#2e8f00"/>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Menu Bar + Search Row -->
+              <div class="menu-and-search">
+                <nav class="menu-bar" aria-label="Main menu">
+                  <div class="menu-item-wrap" data-menu="file">
+                    <button class="menu-trigger">File</button>
+                    <div class="menu-dropdown">
+                      <button class="menu-option" data-action="home"><span>Home</span><span class="shortcut">Alt+H</span></button>
+                      <button class="menu-option" data-action="print"><span>Print Page...</span><span class="shortcut">Ctrl+P</span></button>
+                      <div class="menu-sep"></div>
+                      <button class="menu-option" data-action="notes"><span>My Study Notes</span></button>
+                      <button class="menu-option" data-action="reset-scores"><span>Reset High Scores</span></button>
+                    </div>
+                  </div>
+                  <div class="menu-item-wrap" data-menu="edit">
+                    <button class="menu-trigger">Edit</button>
+                    <div class="menu-dropdown">
+                      <button class="menu-option" data-action="copy"><span>Copy Article Summary</span><span class="shortcut">Ctrl+C</span></button>
+                      <button class="menu-option" data-action="focus-search"><span>Find in Encarta...</span><span class="shortcut">Ctrl+F</span></button>
+                      <button class="menu-option" data-action="read-aloud"><span>Read Page Aloud 🔊</span></button>
+                      <button class="menu-option" data-action="stop-speech"><span>Stop Reading</span></button>
+                    </div>
+                  </div>
+                  <div class="menu-item-wrap" data-menu="view">
+                    <button class="menu-trigger">View</button>
+                    <div class="menu-dropdown">
+                      <button class="menu-option" data-action="games"><span>Games and Fun Stuff!</span></button>
+                      <button class="menu-option" data-action="atlas"><span>World Atlas</span></button>
+                      <button class="menu-option" data-action="timeline"><span>History Timeline</span></button>
+                      <button class="menu-option" data-action="dictionary"><span>Kids Dictionary</span></button>
+                      <div class="menu-sep"></div>
+                      <button class="menu-option" data-action="toggle-max"><span>Toggle Full Window</span></button>
+                    </div>
+                  </div>
+                  <div class="menu-item-wrap" data-menu="favorites">
+                    <button class="menu-trigger">Favorites</button>
+                    <div class="menu-dropdown" id="favoritesMenuList">
+                      <!-- Populated dynamically -->
+                    </div>
+                  </div>
+                  <div class="menu-item-wrap" data-menu="tools">
+                    <button class="menu-trigger">Tools</button>
+                    <div class="menu-dropdown">
+                      <button class="menu-option" data-action="mindmaze"><span>🏰 Launch MindMaze</span><span class="shortcut">Ctrl+Z</span></button>
+                      <button class="menu-option" data-action="dictionary"><span>📖 Encarta Dictionary</span></button>
+                      <button class="menu-option" data-action="atlas"><span>🌍 Encarta World Atlas</span></button>
+                      <button class="menu-option" data-action="timeline"><span>⏳ Interactive Timeline</span></button>
+                      <button class="menu-option" data-action="notes"><span>📝 Homework Notes</span></button>
+                      <div class="menu-sep"></div>
+                      <button class="menu-option" data-action="toggle-sound" id="soundMenuOption"><span>🔊 Sound Effects: ON</span></button>
+                    </div>
+                  </div>
+                  <div class="menu-item-wrap" data-menu="help">
+                    <button class="menu-trigger">Help</button>
+                    <div class="menu-dropdown">
+                      <button class="menu-option" data-action="how-to"><span>How to Explore Encarta</span></button>
+                      <button class="menu-option" data-action="highscores"><span>🏆 My Game High Scores</span></button>
+                      <div class="menu-sep"></div>
+                      <button class="menu-option" data-action="about"><span>About Encarta Kids 2009</span></button>
+                    </div>
+                  </div>
+                </nav>
+
+                <!-- Search Row -->
+                <div class="toolbar-row">
+                  <div class="search-group">
+                    <label for="searchInput" class="search-label">search</label>
+                    <div class="search-pill-wrap">
+                      <input type="text" id="searchInput" class="search-input" placeholder="" autocomplete="off" aria-label="Search Encarta Kids 2009" />
+                      <div class="search-suggestions" id="searchSuggestions"></div>
+                    </div>
+                    <button class="orb-btn search-go-btn" id="btnSearchGo" title="Search" aria-label="Go Search">
+                      <svg viewBox="0 0 32 32" width="18" height="18">
+                        <path d="M8 16 H23 M17 10 L23.5 16 L17 22" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Encarta Kids Brand Corner Mark -->
+            <div class="header-brand" id="headerBrand" title="Return to Encarta Kids Home">
+              <div id="headerBrandLeaf"></div>
+              <span class="brand-encarta">Encarta</span>
+              <span class="brand-kids">kids</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- Dynamic Viewport -->
+        <main class="content-viewport" id="viewport"></main>
+
+        <!-- Classic Windows Status Bar -->
+        <footer class="vista-statusbar">
+          <div class="status-left">
+            <span id="statusText">Ready — Explore 10 categories, 27+ articles &amp; 10 interactive games!</span>
+          </div>
+          <div class="status-right">
+            <span id="statusSound" style="cursor:pointer;" title="Click to toggle sounds">🔊 Sound On</span>
+            <span>|</span>
+            <span>Tip: Press <strong>Ctrl+Z</strong> for MindMaze!</span>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimized Dock Pill -->
+  <button class="minimized-dock" id="minimizedDock">🟢 Restore Microsoft Encarta Kids 2009</button>
+
+  <!-- Reusable Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <span id="modalTitle">Dialog</span>
+        <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Scripts -->
+  <script src="js/audio.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/svg-art.js"></script>
+  <script src="js/games/mindmaze.js"></script>
+  <script src="js/games/games-suite.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

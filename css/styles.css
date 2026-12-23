@@ -1,0 +1,1456 @@
+/* ==========================================================================
+   Microsoft Encarta Kids 2009 — Authentic Windows Vista Aero + Frutiger Aero
+   ========================================================================== */
+
+:root {
+  --lime-dark: #4fb00a;
+  --lime-mid: #74d41a;
+  --lime-bright: #9fe839;
+  --lime-border: #60c413;
+  --yellow-top: #fff999;
+  --yellow-mid: #ffea3b;
+  --yellow-bot: #f9d61e;
+  --orange-light: #ffc72c;
+  --orange-mid: #ff9c00;
+  --orange-deep: #f07600;
+  --aero-border: #4e6985;
+  --text-dark: #1d2b16;
+  --text-body: #252b30;
+  --card-shadow: 0 4px 10px rgba(120, 55, 0, 0.28);
+  --font-ui: 'Trebuchet MS', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --font-body: 'Segoe UI', Tahoma, Arial, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-ui);
+  color: var(--text-dark);
+  background: radial-gradient(circle at 20% 20%, #3d6d99 0%, #1c3550 55%, #0e1d2e 100%);
+  user-select: none;
+}
+
+/* Windows Vista Desktop Backdrop (subtle glow around app window) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 45% at 72% 18%, rgba(120, 210, 255, 0.28), transparent 65%),
+    radial-gradient(ellipse 55% 40% at 18% 85%, rgba(92, 204, 130, 0.22), transparent 65%),
+    linear-gradient(135deg, rgba(255,255,255,0.06) 0%, transparent 45%, rgba(0,0,0,0.22) 100%);
+  pointer-events: none;
+}
+
+.app-desktop {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  position: relative;
+  z-index: 1;
+}
+
+.app-desktop.maximized {
+  padding: 0;
+}
+
+/* Main Aero Application Window */
+.encarta-window {
+  width: min(1160px, 100%);
+  height: min(760px, 100%);
+  display: flex;
+  flex-direction: column;
+  border-radius: 9px 9px 6px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow:
+    0 0 0 1px rgba(24, 48, 72, 0.7),
+    0 20px 55px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  background: linear-gradient(180deg, rgba(160, 198, 228, 0.88) 0%, rgba(125, 166, 200, 0.82) 30px, rgba(190, 215, 232, 0.92) 100%);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+  position: relative;
+  transition: width 0.18s ease, height 0.18s ease, border-radius 0.18s ease;
+}
+
+.app-desktop.maximized .encarta-window {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  border: none;
+}
+
+/* Windows Vista Title Bar */
+.vista-titlebar {
+  height: 30px;
+  padding: 0 6px 0 9px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background:
+    linear-gradient(180deg,
+      rgba(225, 240, 252, 0.78) 0%,
+      rgba(155, 192, 222, 0.58) 48%,
+      rgba(118, 158, 192, 0.62) 52%,
+      rgba(155, 192, 222, 0.72) 100%);
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.95), 0 1px 0 rgba(255, 255, 255, 0.65);
+  flex-shrink: 0;
+}
+
+.titlebar-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #0e1e2e;
+}
+
+.titlebar-icon {
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.titlebar-controls {
+  display: flex;
+  align-items: stretch;
+  height: 20px;
+  margin-top: -10px;
+  border-radius: 0 0 5px 5px;
+  overflow: hidden;
+  border: 1px solid rgba(55, 82, 110, 0.65);
+  border-top: none;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.win-btn {
+  width: 30px;
+  border: none;
+  background: linear-gradient(180deg, rgba(235, 245, 255, 0.72) 0%, rgba(185, 210, 232, 0.55) 50%, rgba(145, 178, 206, 0.65) 100%);
+  color: #162636;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  border-right: 1px solid rgba(60, 88, 115, 0.45);
+  transition: background 0.12s ease;
+}
+
+.win-btn:last-child {
+  width: 44px;
+  border-right: none;
+  background: linear-gradient(180deg, #e59384 0%, #c95240 50%, #b53523 55%, #cf6251 100%);
+  color: #fff;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
+}
+
+.win-btn:hover {
+  filter: brightness(1.15);
+}
+
+/* Inner window frame */
+.window-inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin: 0 5px 5px 5px;
+  border: 1px solid #4c6d36;
+  border-radius: 3px;
+  background: #ffffff;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* ==========================================================================
+   Encarta Kids Glossy Lime-Green Header (Menu Bar + Toolbar)
+   ========================================================================== */
+.encarta-header {
+  background:
+    linear-gradient(180deg,
+      #a8ef43 0%,
+      #84e023 28%,
+      #71d215 62%,
+      #85df25 88%,
+      #d8f9a6 96%,
+      #59ba0e 100%);
+  border-bottom: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+  position: relative;
+  z-index: 40;
+  flex-shrink: 0;
+  padding: 2px 14px 7px 14px;
+}
+
+.encarta-header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 44%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0.04));
+  pointer-events: none;
+}
+
+.header-grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
+  gap: 10px;
+}
+
+.header-left-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Menu Bar */
+.menu-and-search {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+
+.menu-bar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 56px;
+}
+
+.menu-item-wrap {
+  position: relative;
+}
+
+.menu-trigger {
+  background: transparent;
+  border: 1px solid transparent;
+  color: #163b06;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 1px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: rgba(22, 59, 6, 0.5);
+  text-underline-offset: 2px;
+}
+
+.menu-trigger:hover,
+.menu-item-wrap.open .menu-trigger {
+  background: linear-gradient(180deg, rgba(255,255,255,0.65), rgba(205,248,132,0.55));
+  border-color: rgba(54, 128, 12, 0.45);
+  text-decoration: none;
+}
+
+.menu-dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 215px;
+  background: #f8fbf4;
+  border: 1px solid #5aa81c;
+  border-radius: 4px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+  padding: 4px;
+  z-index: 120;
+}
+
+.menu-item-wrap.open .menu-dropdown {
+  display: block;
+}
+
+.menu-option {
+  width: 100%;
+  border: none;
+  background: transparent;
+  text-align: left;
+  padding: 6px 10px;
+  border-radius: 3px;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  font-size: 12.5px;
+  color: #1a2c12;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.menu-option:hover {
+  background: linear-gradient(180deg, #98ea34, #6fd015);
+  color: #102a04;
+  font-weight: 600;
+}
+
+.menu-option .shortcut {
+  font-size: 11px;
+  opacity: 0.65;
+}
+
+.menu-sep {
+  height: 1px;
+  background: #d5e6c5;
+  margin: 3px 6px;
+}
+
+/* Toolbar Buttons Row */
+.toolbar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-buttons {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+/* Signature Round Glossy Encarta Buttons */
+.orb-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  background: radial-gradient(circle at 35% 25%, #d6ff82 0%, #83e121 48%, #47a608 100%);
+  box-shadow:
+    0 3px 6px rgba(24, 68, 0, 0.35),
+    inset 0 2px 3px rgba(255, 255, 255, 0.8),
+    inset 0 -3px 5px rgba(24, 80, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.12s ease, filter 0.12s ease;
+  padding: 0;
+}
+
+.orb-btn::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 8px;
+  right: 8px;
+  height: 40%;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+
+.orb-btn:hover:not(:disabled) {
+  transform: scale(1.07);
+  filter: brightness(1.08);
+}
+
+.orb-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.orb-btn.orb-sm {
+  width: 38px;
+  height: 38px;
+}
+
+.orb-btn.orb-orange {
+  background: radial-gradient(circle at 35% 25%, #ffe68e 0%, #ffab20 48%, #e06100 100%);
+  box-shadow:
+    0 3px 6px rgba(95, 36, 0, 0.38),
+    inset 0 2px 3px rgba(255, 255, 255, 0.85),
+    inset 0 -3px 5px rgba(130, 42, 0, 0.35);
+}
+
+.orb-btn:disabled {
+  opacity: 0.52;
+  cursor: default;
+  filter: saturate(0.65);
+}
+
+/* Search Bar */
+.search-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 34px;
+  flex: 1;
+  max-width: 390px;
+  position: relative;
+}
+
+.search-label {
+  font-family: Georgia, 'Trebuchet MS', serif;
+  font-size: 20px;
+  font-weight: 400;
+  color: #1f5c06;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+  letter-spacing: -0.3px;
+}
+
+.search-pill-wrap {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-input {
+  width: 100%;
+  height: 31px;
+  border-radius: 16px;
+  border: 2px solid #499d0d;
+  background: linear-gradient(180deg, #f3f7ee 0%, #ffffff 42%, #ffffff 100%);
+  padding: 0 14px;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  font-size: 13.5px;
+  color: #1e2d18;
+  outline: none;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.14), 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.search-input:focus {
+  border-color: #ff9c00;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1), 0 0 0 2px rgba(255, 224, 92, 0.75);
+}
+
+.search-go-btn {
+  width: 34px;
+  height: 34px;
+  margin-left: -4px;
+  flex-shrink: 0;
+}
+
+/* Search Autocomplete Dropdown */
+.search-suggestions {
+  display: none;
+  position: absolute;
+  top: 36px;
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border: 2px solid #6cc617;
+  border-radius: 10px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+  max-height: 290px;
+  overflow-y: auto;
+  z-index: 150;
+  padding: 4px;
+}
+
+.search-suggestions.show {
+  display: block;
+}
+
+.suggestion-item {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 7px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: #1c2c16;
+}
+
+.suggestion-item:hover {
+  background: #effbd6;
+}
+
+.suggestion-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 10px;
+  background: #ffea66;
+  color: #4f3a00;
+  white-space: nowrap;
+}
+
+.suggestion-tag.game {
+  background: #b8f26a;
+  color: #1f4f05;
+}
+
+.suggestion-tag.dict {
+  background: #cfe8ff;
+  color: #0e3d6b;
+}
+
+/* Top-Right Corner Encarta Kids Brand Badge */
+.header-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  padding-right: 4px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.header-brand .brand-leaf {
+  width: 44px;
+  height: 28px;
+  margin-bottom: -4px;
+  filter: drop-shadow(0 2px 2px rgba(20, 75, 0, 0.28));
+}
+
+.header-brand .brand-encarta {
+  font-size: 11px;
+  font-weight: 600;
+  color: #141d0f;
+  letter-spacing: -0.2px;
+}
+
+.header-brand .brand-kids {
+  font-size: 24px;
+  font-weight: 900;
+  color: #0f160c;
+  letter-spacing: -1px;
+  margin-top: -3px;
+}
+
+/* ==========================================================================
+   Main Content Viewport
+   ========================================================================== */
+.content-viewport {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+  background: #ffffff;
+  min-height: 0;
+}
+
+.content-viewport::-webkit-scrollbar {
+  width: 12px;
+}
+.content-viewport::-webkit-scrollbar-track {
+  background: #edf5e4;
+}
+.content-viewport::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #9ce635, #69c514);
+  border-radius: 6px;
+  border: 2px solid #edf5e4;
+}
+
+/* ==========================================================================
+   HOME SCREEN — Iconic Orange Swoosh + Center Logo + 10 Angled Cards
+   ========================================================================== */
+.home-screen {
+  position: relative;
+  width: 100%;
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 26px 32px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+/* Layered Orange Wave / Swoosh SVG Background */
+.home-bg-swoosh {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.home-layout {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1060px;
+  display: grid;
+  grid-template-columns: minmax(195px, 268px) minmax(160px, 1fr) minmax(195px, 268px);
+  align-items: center;
+  gap: clamp(10px, 2vw, 22px);
+}
+
+.cat-column {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+/* Authentic Angled Yellow/Green Category Cards */
+.cat-card {
+  position: relative;
+  height: 82px;
+  border: 2.5px solid #75d81d;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #fffd9e 0%, #fff156 52%, #ffd926 100%);
+  box-shadow:
+    0 5px 12px rgba(135, 62, 0, 0.28),
+    inset 0 2px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -2px 0 rgba(214, 154, 0, 0.45);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 0 14px;
+  overflow: visible;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+
+.cat-column.left .cat-card {
+  transform: perspective(600px) rotateY(9deg) skewY(-1.5deg);
+  justify-content: flex-end;
+  text-align: center;
+  padding-left: 92px;
+  padding-right: 12px;
+}
+
+.cat-column.right .cat-card {
+  transform: perspective(600px) rotateY(-9deg) skewY(1.5deg);
+  justify-content: flex-start;
+  text-align: center;
+  padding-right: 92px;
+  padding-left: 12px;
+}
+
+.cat-column.left .cat-card:hover {
+  transform: perspective(600px) rotateY(4deg) skewY(-0.5deg) scale(1.045) translateX(6px);
+  box-shadow: 0 9px 18px rgba(110, 48, 0, 0.36), 0 0 0 2px #fff;
+  filter: brightness(1.04);
+  z-index: 10;
+}
+
+.cat-column.right .cat-card:hover {
+  transform: perspective(600px) rotateY(-4deg) skewY(0.5deg) scale(1.045) translateX(-6px);
+  box-shadow: 0 9px 18px rgba(110, 48, 0, 0.36), 0 0 0 2px #fff;
+  filter: brightness(1.04);
+  z-index: 10;
+}
+
+.cat-card-icon {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.25));
+  transition: transform 0.18s ease;
+}
+
+.cat-column.left .cat-card-icon {
+  left: -4px;
+  top: 50%;
+  transform: translateY(-52%);
+  border-radius: 0 0 0 6px;
+}
+
+.cat-column.right .cat-card-icon {
+  right: -6px;
+  top: 50%;
+  transform: translateY(-52%);
+}
+
+.cat-card:hover .cat-card-icon {
+  transform: translateY(-56%) scale(1.08);
+}
+
+.cat-card-label {
+  font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+  font-size: 16.5px;
+  font-weight: 800;
+  color: #16180f;
+  line-height: 1.15;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+  width: 100%;
+}
+
+/* Subtle glossy sheen across each card */
+.cat-card::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  top: 2px;
+  height: 44%;
+  border-radius: 4px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.02));
+  pointer-events: none;
+}
+
+/* Centerpiece Encarta Kids Hero Logo */
+.home-hero-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-bottom: 18px;
+}
+
+.hero-leaf-svg {
+  width: 175px;
+  height: 112px;
+  margin-bottom: -14px;
+  margin-left: 42px;
+  filter: drop-shadow(0 6px 10px rgba(105, 50, 0, 0.25));
+  animation: gentleFloat 4.2s ease-in-out infinite;
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-5px) rotate(1.5deg); }
+}
+
+.hero-wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 0.92;
+  position: relative;
+}
+
+.hero-encarta-text {
+  font-family: 'Segoe UI', 'Trebuchet MS', sans-serif;
+  font-size: 32px;
+  font-weight: 500;
+  color: #151410;
+  letter-spacing: -0.8px;
+  margin-left: 4px;
+}
+
+.hero-encarta-text sup {
+  font-size: 11px;
+  margin-left: 2px;
+}
+
+.hero-kids-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.hero-kids-text {
+  font-family: 'Segoe UI', 'Trebuchet MS', sans-serif;
+  font-size: 98px;
+  font-weight: 800;
+  color: #0b0b09;
+  letter-spacing: -4.5px;
+  line-height: 0.85;
+  display: block;
+}
+
+.hero-kids-reflect {
+  font-family: 'Segoe UI', 'Trebuchet MS', sans-serif;
+  font-size: 98px;
+  font-weight: 800;
+  color: #0b0b09;
+  letter-spacing: -4.5px;
+  line-height: 0.85;
+  display: block;
+  transform: scaleY(-0.55) translateY(-10px);
+  opacity: 0.14;
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.6), transparent 85%);
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,0.6), transparent 85%);
+  pointer-events: none;
+  margin-bottom: -30px;
+}
+
+/* Home subtle footer ribbon for quick MindMaze / Tools access */
+.home-quick-strip {
+  position: absolute;
+  bottom: 10px;
+  right: 18px;
+  z-index: 5;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.quick-pill {
+  border: 1.5px solid #6bc918;
+  background: linear-gradient(180deg, #ffffff 0%, #effbd8 100%);
+  color: #204c08;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 16px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  transition: transform 0.12s ease, background 0.12s ease;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.quick-pill:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(180deg, #fffda6, #ffea4f);
+  border-color: #f09500;
+  color: #3f2800;
+}
+
+.quick-pill.mindmaze-pill {
+  background: linear-gradient(180deg, #7439c2, #4d1e8c);
+  border-color: #3a146d;
+  color: #fff6c2;
+}
+
+.quick-pill.mindmaze-pill:hover {
+  filter: brightness(1.12);
+  color: #fff;
+}
+
+/* ==========================================================================
+   Sub-Pages (Category Browse, Article View, Search, Dictionary, Atlas, Games)
+   ========================================================================== */
+.subpage {
+  min-height: 100%;
+  background: linear-gradient(180deg, #fff8dc 0%, #ffffff 150px, #f7fcf0 100%);
+  padding: 18px 24px 32px;
+  user-select: text;
+}
+
+.subpage-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ffbe1a 0%, #ff9600 65%, #f27500 100%);
+  border: 2.5px solid #75d81d;
+  box-shadow: 0 5px 14px rgba(145, 70, 0, 0.22), inset 0 2px 0 rgba(255, 255, 255, 0.55);
+  margin-bottom: 18px;
+  color: #1d1500;
+}
+
+.subpage-header.green-theme {
+  background: linear-gradient(135deg, #98ea34 0%, #65c812 65%, #48a208 100%);
+  border-color: #ffea3b;
+  color: #102a03;
+}
+
+.subpage-header.blue-theme {
+  background: linear-gradient(135deg, #4db8ff 0%, #1d86e3 65%, #125fb0 100%);
+  border-color: #a6f041;
+  color: #ffffff;
+}
+
+.subpage-header.purple-theme {
+  background: linear-gradient(135deg, #8750d8 0%, #5b28a8 65%, #3b1775 100%);
+  border-color: #ffd938;
+  color: #ffffff;
+}
+
+.subpage-header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.subpage-header-icon {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.25));
+}
+
+.subpage-title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: -0.4px;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.subpage-subtitle {
+  margin: 3px 0 0;
+  font-size: 13.5px;
+  opacity: 0.92;
+  font-family: var(--font-body);
+}
+
+.breadcrumb-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  margin-bottom: 10px;
+  color: #3a5c22;
+}
+
+.breadcrumb-link {
+  color: #1e6b05;
+  font-weight: 700;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+  text-decoration: underline;
+}
+
+.breadcrumb-link:hover {
+  color: #d96900;
+}
+
+/* Glossy Action Buttons */
+.glossy-btn {
+  border: 2px solid #59b90e;
+  background: linear-gradient(180deg, #b8f555 0%, #7bdb1e 50%, #5bbd0e 100%);
+  color: #122d04;
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  font-weight: 800;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  box-shadow: 0 3px 7px rgba(32, 85, 0, 0.22), inset 0 1.5px 0 rgba(255, 255, 255, 0.72);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.glossy-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.glossy-btn:active {
+  transform: translateY(1px);
+}
+
+.glossy-btn.orange {
+  border-color: #d96a00;
+  background: linear-gradient(180deg, #ffe26b 0%, #ffa81a 52%, #e87200 100%);
+  color: #2c1700;
+}
+
+.glossy-btn.blue {
+  border-color: #1362b5;
+  background: linear-gradient(180deg, #8ed0ff 0%, #3798ee 52%, #196ec4 100%);
+  color: #ffffff;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+}
+
+.glossy-btn.purple {
+  border-color: #441c80;
+  background: linear-gradient(180deg, #b485ff 0%, #7c42d8 52%, #5220a0 100%);
+  color: #ffffff;
+}
+
+.glossy-btn.small {
+  padding: 5px 12px;
+  font-size: 12px;
+}
+
+/* Article Grid inside Category */
+.articles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.article-tile {
+  background: #ffffff;
+  border: 2px solid #96dd45;
+  border-radius: 12px;
+  padding: 14px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 3px 9px rgba(0, 0, 0, 0.08);
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.article-tile:hover {
+  transform: translateY(-3px);
+  border-color: #ff9c00;
+  box-shadow: 0 7px 18px rgba(170, 90, 0, 0.18);
+}
+
+.article-tile-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.article-emoji-badge {
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #fffda0, #ffd838);
+  border: 2px solid #75d81d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  flex-shrink: 0;
+}
+
+.article-tile h3 {
+  margin: 0;
+  font-size: 17px;
+  color: #164405;
+}
+
+.article-tile p {
+  margin: 0;
+  font-size: 13px;
+  color: #465058;
+  font-family: var(--font-body);
+  line-height: 1.42;
+}
+
+.article-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #5b783b;
+}
+
+/* Full Encyclopedia Article View */
+.article-view-grid {
+  display: grid;
+  grid-template-columns: 1fr 270px;
+  gap: 18px;
+  align-items: start;
+}
+
+.article-main-card {
+  background: #ffffff;
+  border: 2px solid #8bd939;
+  border-radius: 12px;
+  padding: 20px 22px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.article-tabs {
+  display: flex;
+  gap: 6px;
+  border-bottom: 2px solid #d5ecbb;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.article-tab {
+  border: 2px solid transparent;
+  border-bottom: none;
+  background: #eef8e2;
+  color: #2f5b12;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 9px 9px 0 0;
+  cursor: pointer;
+}
+
+.article-tab.active {
+  background: linear-gradient(180deg, #fffda0, #ffea4f);
+  border-color: #75d81d;
+  color: #1f2b00;
+  margin-bottom: -2px;
+  padding-bottom: 9px;
+}
+
+.article-body {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.65;
+  color: #242b30;
+}
+
+.article-body p {
+  margin: 0 0 12px;
+}
+
+.article-highlight-box {
+  background: linear-gradient(135deg, #fff9cc, #fff099);
+  border-left: 5px solid #ff9900;
+  border-radius: 0 10px 10px 0;
+  padding: 12px 15px;
+  margin: 14px 0;
+  font-size: 14px;
+}
+
+.article-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.facts-panel {
+  background: linear-gradient(180deg, #fffde0 0%, #fff49e 100%);
+  border: 2px solid #75d81d;
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 3px 9px rgba(120, 75, 0, 0.12);
+}
+
+.facts-panel h4 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  color: #1f5505;
+  border-bottom: 1.5px dashed #82cb33;
+  padding-bottom: 6px;
+}
+
+.fact-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(117, 216, 29, 0.25);
+  font-size: 12.5px;
+  font-family: var(--font-body);
+}
+
+.fact-row strong {
+  color: #344a16;
+}
+
+.fact-row span {
+  text-align: right;
+  color: #2a2f33;
+}
+
+.quiz-box {
+  background: #f4fbe9;
+  border: 2px solid #75d81d;
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.quiz-choice {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin: 7px 0;
+  padding: 9px 12px;
+  border: 2px solid #b8df8e;
+  background: #ffffff;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  transition: all 0.12s ease;
+}
+
+.quiz-choice:hover:not(:disabled) {
+  background: #fff9c4;
+  border-color: #ff9c00;
+}
+
+.quiz-choice.correct {
+  background: #c8f79c;
+  border-color: #2e8f00;
+  font-weight: 700;
+}
+
+.quiz-choice.wrong {
+  background: #ffd1cc;
+  border-color: #cc291b;
+}
+
+/* Status Bar (subtle retro Windows XP/Vista status strip) */
+.vista-statusbar {
+  height: 22px;
+  background: linear-gradient(180deg, #f3f7ee 0%, #dcebd0 100%);
+  border-top: 1px solid #9cc975;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  font-size: 11px;
+  color: #2c4a18;
+  flex-shrink: 0;
+}
+
+.status-left, .status-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  bottom: 34px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: linear-gradient(180deg, #274f12, #183609);
+  color: #fffcc4;
+  border: 2px solid #8de32a;
+  border-radius: 20px;
+  padding: 8px 20px;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 999;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Modal Dialog (About, Notes, Shortcuts, High Scores) */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 26, 38, 0.56);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 500;
+  padding: 16px;
+}
+
+.modal-backdrop.show {
+  display: flex;
+}
+
+.modal-box {
+  width: min(520px, 100%);
+  background: #ffffff;
+  border: 3px solid #6bc918;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+}
+
+.modal-head {
+  background: linear-gradient(180deg, #a2ec3e, #6bc918);
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 16px;
+  font-weight: 900;
+  color: #153404;
+}
+
+.modal-body {
+  padding: 16px 18px;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  line-height: 1.55;
+  max-height: 68vh;
+  overflow-y: auto;
+}
+
+.modal-close {
+  border: 1.5px solid #2b6608;
+  background: #fff9c4;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+/* Minimized taskbar pill */
+.minimized-dock {
+  display: none;
+  position: fixed;
+  bottom: 14px;
+  left: 20px;
+  background: linear-gradient(180deg, #98ea34, #62c112);
+  border: 2px solid #fff;
+  color: #143604;
+  font-weight: 800;
+  padding: 9px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.38);
+  z-index: 600;
+}
+
+.minimized-dock.show {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Dictionary & Atlas & Timeline Extras */
+.dict-search-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.dict-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.dict-card {
+  background: #ffffff;
+  border: 2px solid #8ad73a;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.dict-word {
+  font-size: 18px;
+  font-weight: 900;
+  color: #1a5404;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dict-pos {
+  font-size: 11px;
+  font-style: italic;
+  background: #fff4a3;
+  color: #5e4300;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+.timeline-track {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding: 18px 8px 22px;
+  scroll-snap-type: x proximity;
+}
+
+.timeline-item {
+  min-width: 210px;
+  max-width: 210px;
+  background: #ffffff;
+  border: 2.5px solid #ff9c00;
+  border-radius: 12px;
+  padding: 12px;
+  scroll-snap-align: start;
+  position: relative;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.timeline-year {
+  display: inline-block;
+  background: linear-gradient(180deg, #98ea34, #63c212);
+  color: #113004;
+  font-weight: 900;
+  font-size: 12.5px;
+  padding: 2px 10px;
+  border-radius: 12px;
+  margin-bottom: 6px;
+}
+
+/* Responsive tweaks */
+@media (max-width: 860px) {
+  .hero-kids-text, .hero-kids-reflect {
+    font-size: 72px;
+  }
+  .hero-leaf-svg {
+    width: 132px;
+    height: 86px;
+  }
+  .cat-card {
+    height: 74px;
+  }
+  .cat-card-icon {
+    width: 76px;
+    height: 76px;
+  }
+  .cat-column.left .cat-card {
+    padding-left: 76px;
+  }
+  .cat-column.right .cat-card {
+    padding-right: 76px;
+  }
+  .cat-card-label {
+    font-size: 14.5px;
+  }
+}
+
+@media (max-width: 680px) {
+  .home-layout {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .cat-column.left .cat-card,
+  .cat-column.right .cat-card {
+    transform: none;
+  }
+  .hero-kids-text {
+    font-size: 68px;
+  }
+  .hero-kids-reflect {
+    font-size: 68px;
+  }
+  .article-view-grid {
+    grid-template-columns: 1fr;
+  }
+  .search-group {
+    margin-left: 8px;
+  }
+  .menu-bar {
+    margin-left: 0;
+  }
+}
+
+/* Print Styles */
+@media print {
+  body { background: #fff !important; overflow: visible !important; }
+  .vista-titlebar, .encarta-header, .vista-statusbar, .home-quick-strip, .modal-backdrop, .toast { display: none !important; }
+  .app-desktop, .encarta-window, .window-inner, .content-viewport {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    border: none !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}
